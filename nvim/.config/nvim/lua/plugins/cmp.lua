@@ -5,7 +5,7 @@ return {
 			"giuxtaposition/blink-cmp-copilot",
 		},
 		cmd = "Copilot",
-		event = "InsertEnter",
+		event = "VeryLazy",
 		opts = {
 			suggestion = { enabled = false },
 			panel = { enabled = false },
@@ -26,10 +26,6 @@ return {
 		--- @module 'blink.cmp'
 		--- @class blink.cmp.Source
 		opts = {
-			-- C-space: Open menu or open docs if already open
-			-- C-n/C-p or Up/Down: Select next/previous item
-			-- C-e: Hide menu
-			-- C-k: Toggle signature help (if signature.enabled = true)
 			completion = {
 				menu = {
 					draw = {
@@ -41,9 +37,25 @@ return {
 				},
 			},
 			keymap = {
-				preset = "enter",
-				["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
-				["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+				["<C-k>"] = { "select_prev", "fallback_to_mappings" },
+				["<C-j>"] = { "select_next", "fallback_to_mappings" },
+
+				["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+				["<C-e>"] = { "hide", "fallback" },
+				["<CR>"] = { "accept", "fallback" },
+
+				["<leader>;"] = { "snippet_forward", "fallback" },
+				["<leader>,"] = { "snippet_backward", "fallback" },
+
+				["<Up>"] = { "select_prev", "fallback" },
+				["<Down>"] = { "select_next", "fallback" },
+				["<C-p>"] = { "select_prev", "fallback_to_mappings" },
+				["<C-n>"] = { "select_next", "fallback_to_mappings" },
+
+				["<C-b>"] = { "scroll_documentation_up", "fallback" },
+				["<C-f>"] = { "scroll_documentation_down", "fallback" },
+
+				["<C-h>"] = { "show_signature", "hide_signature", "fallback" },
 			},
 			snippets = { preset = "luasnip" },
 			signature = {
@@ -79,24 +91,19 @@ return {
 					Method = "󰊕",
 					Function = "󰊕",
 					Constructor = "󰒓",
-
 					Field = "󰜢",
 					Variable = "󰆦",
 					Property = "󰖷",
-
 					Class = "󱡠",
 					Interface = "󱡠",
 					Struct = "󱡠",
 					Module = "󰅩",
-
 					Unit = "󰪚",
 					Value = "󰦨",
 					Enum = "󰦨",
 					EnumMember = "󰦨",
-
 					Keyword = "󰻾",
 					Constant = "󰏿",
-
 					Snippet = "󱄽",
 					Color = "󰏘",
 					File = "󰈔",
