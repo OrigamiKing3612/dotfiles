@@ -1,3 +1,29 @@
+local vue_language_server_path = vim.fn.stdpath("data") .. "/mason/packages/vue-language-server"
+-- .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
+-- local vue_language_server_path = vim.fn.expand("$MASON/packages/vue-language-server")
+local tsserver_filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" }
+local vue_plugin = {
+	name = "@vue/typescript-plugin",
+	location = vue_language_server_path,
+	languages = { "vue" },
+	configNamespace = "typescript",
+}
+local vtsls_config = {
+	settings = {
+		vtsls = {
+			tsserver = {
+				globalPlugins = {
+					vue_plugin,
+				},
+			},
+		},
+	},
+	filetypes = tsserver_filetypes,
+}
+vim.lsp.config("vtsls", vtsls_config)
+vim.lsp.enable("vtsls")
+vim.lsp.enable("vue_ls")
+
 return {
 	{
 		"mason-org/mason.nvim",
@@ -22,8 +48,6 @@ return {
 		opts = {
 			ensure_installed = {
 				"lua_ls",
-				"ts_ls",
-				-- "volar",
 				"pyright",
 				"yamlls",
 				"dockerls",
@@ -40,31 +64,7 @@ return {
 			"mason-org/mason.nvim",
 		},
 		config = function()
-			local vue_language_server_path = vim.fn.stdpath("data")
-				.. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
-			local tsserver_filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" }
-			local vue_plugin = {
-				name = "@vue/typescript-plugin",
-				location = vue_language_server_path,
-				languages = { "vue" },
-				configNamespace = "typescript",
-			}
-			local vtsls_config = {
-				settings = {
-					vtsls = {
-						tsserver = {
-							globalPlugins = {
-								vue_plugin,
-							},
-						},
-					},
-				},
-				filetypes = tsserver_filetypes,
-			}
-
 			local servers = {
-				vtsls = vtsls_config,
-				vue_ls = {},
 				lua_ls = {
 					settings = {
 						Lua = {
@@ -124,6 +124,7 @@ return {
 					vim.keymap.set("n", "<leader>vrr", Snacks.picker.lsp_references, opts)
 					vim.keymap.set("n", "<leader>vrn", vim.lsp.buf.rename, opts)
 					vim.keymap.set("n", "<leader><C-h>", vim.lsp.buf.signature_help, opts)
+					vim.keymap.set("n", "<leader>fd", Snacks.picker.diagnostics, opts)
 				end,
 			})
 		end,

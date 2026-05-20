@@ -31,7 +31,10 @@ vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
-vim.o.updatetime = 300
+vim.o.updatetime = 250
+vim.o.timeoutlen = 300
+
+vim.o.inccommand = "split"
 
 vim.o.colorcolumn = ""
 vim.o.termguicolors = true
@@ -64,3 +67,7 @@ vim.g.clipboard = {
 		["*"] = require("vim.ui.clipboard.osc52").paste("*"),
 	},
 }
+
+vim.diagnostic.config({
+	update_in_insert = false,
+})
