@@ -3,7 +3,7 @@ hl.monitor({
     mode     = "preferred",
     position = "0x0",
     scale    = "1",
-    disabled = true,
+    -- disabled = true,
 })
 
 hl.monitor({
@@ -12,6 +12,19 @@ hl.monitor({
     position = '1920x0',
     scale = "1"
 })
+
+hl.bind(
+    "switch:on:Lid Switch",
+    function()
+        hl.monitor({ output = "eDP-1", disabled = true })
+    end
+)
+hl.bind(
+    "switch:off:Lid Switch",
+    function()
+        hl.monitor({ output = "eDP-1", disabled = false })
+    end
+)
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper & waybar & swaync & hypridle & blueman-applet &")
