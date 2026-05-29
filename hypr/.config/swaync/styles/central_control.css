@@ -10,9 +10,9 @@
     border: 3px solid transparent;
     border-radius: 25px;
     background:
-        linear-gradient(@base, @base) padding-box,
-        linear-gradient(315deg, @green, @blue) border-box;
-    padding: 5px;
+        linear-gradient(var(--base), var(--base)) padding-box,
+        linear-gradient(315deg, var(--green), var(--blue)) border-box;
+    padding: 5px 10px;
     margin: 0;
 }
 
@@ -35,22 +35,22 @@
 
 .widget-buttons-grid>flowbox>flowboxchild>button {
     padding: 1rem 4rem;
-    background: @surface0;
+    background: var(--surface0);
     border-radius: 999px;
 }
 
 .widget-buttons-grid>flowbox>flowboxchild>button:hover {
-    background: @surface1;
+    background: var(--surface1);
 }
 
 .widget-buttons-grid>flowbox>flowboxchild>button.toggle:checked {
-    background: @blue;
-    color: @base;
+    background: var(--blue);
+    color: var(--base);
 }
 
 .widget-buttons-grid>flowbox>flowboxchild>button.toggle:checked:hover {
-    background: @sky;
-    color: @base;
+    background: var(--sky);
+    color: var(--base);
 }
 
 .widget-backlight,
@@ -58,12 +58,12 @@
     padding: 8px 16px;
     margin: 0 0 8px 0;
     border-radius: 20px;
-    background: @surface0;
+    background: var(--surface0);
 }
 
 .widget-backlight scale trough,
 .widget-volume scale trough {
-    background: @crust;
+    background: var(--crust);
     margin: 0 8px;
 }
 
@@ -73,11 +73,11 @@
 }
 
 .widget-volume trough highlight {
-    background: @red;
+    background: var(--red);
 }
 
 .widget-backlight trough highlight {
-    background: @sky;
+    background: var(--sky);
 }
 
 /* Notification clear button */
@@ -87,38 +87,38 @@
 }
 
 .widget-title button {
-    background: @surface0;
+    background: var(--surface0);
     border-radius: 20px;
     padding: 4px 16px;
 }
 
 .widget-title button:hover {
-    background: @surface1;
+    background: var(--surface1);
 }
 
 /* Notifications  */
 .control-center .notification-row .notification-background {
-    background-color: @surface0;
+    background-color: var(--surface0);
     border-radius: 20px;
     margin: 4px 0;
     padding: 8px 8px 8px 16px;
 }
 
 .control-center .notification.critical {
-    color: @red;
+    color: var(--red);
 }
 
 .control-center .close-button {
     background: transparent;
     border-radius: 20px;
-    color: @text;
-    background-color: @surface1;
+    color: var(--text);
+    background-color: var(--surface1);
     margin: 0px;
     padding: 4px;
 }
 
 .control-center .notification-row .notification-background .close-button:hover {
-    background-color: @surface1;
+    background-color: var(--surface1);
 }
 
 /* Notifications expanded-group */
@@ -138,7 +138,7 @@
 
 .notification-group-collapse-button,
 .notification-group-close-all-button {
-    background: @surface0;
+    background: var(--surface0);
     margin: 4px;
     border-radius: 20px;
     padding: 8px;
@@ -146,7 +146,7 @@
 
 .notification-group-collapse-button:hover,
 .notification-group-close-all-button:hover {
-    background: @surface1;
+    background: var(--surface1);
 }
 
 scale {
@@ -155,13 +155,13 @@ scale {
 }
 
 scale trough {
-    background: @crust;
+    background: var(--crust);
     border-radius: 999px;
     min-height: 6px;
 }
 
 scale trough progress {
-    background: @blue;
+    background: var(--blue);
     border-radius: 999px;
 }
 
@@ -170,12 +170,12 @@ scale slider {
     min-width: 16px;
     min-height: 16px;
 
-    background-color: @text;
+    background-color: var(--text);
     border-radius: 999px;
 
     margin: -6px 0;
 }
 
 scale slider:hover {
-    background-color: @subtext0;
+    background-color: var(--subtext0);
 }

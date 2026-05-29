@@ -2,7 +2,7 @@
 
 * {
     font-family: "FiraMono Nerd Font Bold";
-    font-size: 12px;
+    font-size: 14px;
     min-height: 0;
     font-weight: bold;
 }
@@ -15,12 +15,12 @@ window#waybar {
 }
 
 #window {
-    margin: 8px;
+    margin: 4px;
     padding-left: 8px;
     padding-right: 8px;
     color: @text;
     padding: 5px 15px;
-        border-radius: 20px;
+    border-radius: 20px;
     background-color: @surface0;
 }
 
@@ -30,26 +30,32 @@ window#waybar {
     border: none;
     border-radius: 0;
 }
+
 #workspaces button:hover {
     background: inherit;
     color: @sky;
     border-bottom: 2px solid @sky;
 }
+
 #workspaces button.active {
     background-color: @mantle;
     color: @sapphire;
     border-bottom: 2px solid @sapphire;
 }
+
 #workspaces button.empty {
     color: @overlay0;
 }
+
 #workspaces button.persistent {
     color: @sapphire;
 }
+
 #workspaces button.special {
     color: @yellow;
     border-bottom: 1px solid @yellow;
 }
+
 #workspaces button.urgent {
     color: @red;
     border-bottom: 2px solid @red;

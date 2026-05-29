@@ -1,5 +1,5 @@
 .floating-notifications * {
-    color: @text;
+    color: var(--text);
     all: unset;
     font-size: 1rem;
     font-family: "FiraMono Nerd Font";
@@ -10,8 +10,8 @@
     border: 3px solid transparent;
     border-radius: 25px;
     background:
-        linear-gradient(@base, @base) padding-box,
-        linear-gradient(315deg, @green, @blue) border-box;
+        linear-gradient(var(--base), var(--base)) padding-box,
+        linear-gradient(315deg, var(--green), var(--blue)) border-box;
     margin: 0;
     padding: 8px 8px 0 8px;
 }
@@ -21,7 +21,7 @@
 }
 
 .floating-notifications.background .notification.critical .summary {
-    color: @red;
+    color: var(--red);
 }
 
 .floating-notifications.background .notification-content {
@@ -34,14 +34,14 @@
 
 .floating-notifications.background .notification-action {
     border-radius: 0.5rem;
-    background-color: @surface0;
+    background-color: var(--surface0);
     margin: 0.4rem;
     border: 1px solid transparent;
 }
 
 .floating-notifications.background .notification-action:hover {
-    background-color: @surface0;
-    border: 1px solid @blue;
+    background-color: var(--surface0);
+    border: 1px solid var(--blue);
 }
 
 .image {
@@ -60,8 +60,8 @@
 .floating-notifications.background .close-button {
     background: transparent;
     border-radius: 20px;
-    color: @text;
-    background-color: @surface0;
+    color: var(--text);
+    background-color: var(--surface0);
     margin: 0px;
     padding: 4px;
 }
