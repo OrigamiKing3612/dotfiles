@@ -8,16 +8,10 @@
 }
 
 window#waybar {
-    background: transparent;
     background-color: @base;
     transition-property: background-color;
     transition-duration: 0.1s;
     border-bottom: 1px solid @overlay1;
-    /* border: 2px solid transparent; */
-    /* border-image: linear-gradient(45deg, @blue, @green); */
-    /* border-image-slice: 1; */
-    /* padding: 5px 10px; */
-    /* border-radius: 9999px; */
 }
 
 #window {
@@ -25,51 +19,43 @@ window#waybar {
     padding-left: 8px;
     padding-right: 8px;
     color: @text;
+    padding: 5px 15px;
+    background-color: @surface0;
 }
 
-button {
+#workspaces button {
+    color: @surface0;
     box-shadow: inset 0 -3px transparent;
     border: none;
     border-radius: 0;
 }
-
-button:hover {
+#workspaces button:hover {
     background: inherit;
     color: @sky;
     border-bottom: 2px solid @sky;
 }
-
-#workspaces button {
-    /* padding: 0 4px; */
-    color: @surface0;
-}
-
-#workspaces button.focused {
-    background-color: @mantle;
-    color: @blue;
-    border-bottom: 2px solid @blue;
-}
-
 #workspaces button.active {
     background-color: @mantle;
     color: @sapphire;
     border-bottom: 2px solid @sapphire;
 }
-
+#workspaces button.empty {
+    color: @overlay0;
+}
+#workspaces button.persistent {
+    color: @sapphire;
+}
+#workspaces button.special {
+    color: @yellow;
+    border-bottom: 1px solid @yellow;
+}
 #workspaces button.urgent {
     color: @red;
     border-bottom: 2px solid @red;
 }
 
-#window {
-    color: @text;
-    padding: 5px 15px;
-    background-color: @surface0;
-    border-radius: 99999px;
-}
-
-#pulseaudio,
 #clock,
+#bluetooth,
 #battery,
 #cpu,
 #memory,
@@ -82,6 +68,7 @@ button:hover {
 #mode,
 #custom-brightness,
 #custom-notifications,
+#volume,
 #scratchpad {
     margin-top: 2px;
     margin-bottom: 2px;
@@ -94,11 +81,6 @@ button:hover {
 #clock {
     color: @text;
     border-bottom: 2px solid @text;
-}
-
-#pulseaudio {
-    color: @peach;
-    border-bottom: 2px solid @peach;
 }
 
 #custom-brightness {
@@ -137,4 +119,56 @@ button:hover {
 /* If workspaces is the rightmost module, omit right margin */
 .modules-right>widget:last-child>#workspaces {
     margin-right: 0;
+}
+
+#bluetooth {
+    color: @blue;
+    border-bottom: 2px solid @blue;
+}
+
+#volume {
+    border-bottom: 2px solid @peach;
+}
+
+#pulseaudio {
+    color: @peach;
+}
+
+#pulseaudio-slider {
+    padding: 0px;
+    margin: 0px;
+    margin-left: 8px;
+}
+
+#pulseaudio-slider slider {
+    all: unset;
+    min-height: 0;
+    min-width: 0;
+    opacity: 0;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+#pulseaudio-slider trough {
+    min-height: 8px;
+    min-width: 75px;
+    border-radius: 5px;
+    background: @crust;
+}
+
+#pulseaudio-slider highlight {
+    min-width: 10px;
+    border-radius: 5px;
+    background: @peach;
+}
+
+tooltip {
+    background: @base;
+    border: 1px solid @overlay1;
+    border-radius: 5px;
+}
+
+tooltip label {
+    color: white;
 }

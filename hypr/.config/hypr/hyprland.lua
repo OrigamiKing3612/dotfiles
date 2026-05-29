@@ -17,7 +17,9 @@ hl.bind(
 )
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper & waybar & swaync & hypridle & blueman-applet &")
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("playerctld daemon")
+    hl.exec_cmd("hyprpaper & swaync & hypridle & blueman-applet &")
 end)
 
 hl.env("XCURSOR_SIZE", "24")
