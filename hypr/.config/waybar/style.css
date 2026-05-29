@@ -20,6 +20,7 @@ window#waybar {
     padding-right: 8px;
     color: @text;
     padding: 5px 15px;
+        border-radius: 20px;
     background-color: @surface0;
 }
 
@@ -127,11 +128,11 @@ window#waybar {
 }
 
 #volume {
-    border-bottom: 2px solid @peach;
+    border-bottom: 2px solid @red;
 }
 
 #pulseaudio {
-    color: @peach;
+    color: @red;
 }
 
 #pulseaudio-slider {
@@ -141,13 +142,11 @@ window#waybar {
 }
 
 #pulseaudio-slider slider {
-    all: unset;
-    min-height: 0;
-    min-width: 0;
-    opacity: 0;
-    background-image: none;
-    border: none;
-    box-shadow: none;
+    min-width: 8px;
+    min-height: 8px;
+    margin: -3px 0;
+    background: @text;
+    border-radius: 999px;
 }
 
 #pulseaudio-slider trough {
@@ -160,7 +159,7 @@ window#waybar {
 #pulseaudio-slider highlight {
     min-width: 10px;
     border-radius: 5px;
-    background: @peach;
+    background: @red;
 }
 
 tooltip {
