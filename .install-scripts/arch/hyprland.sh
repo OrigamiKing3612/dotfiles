@@ -5,7 +5,7 @@ set -e
 source ~/dotfiles/.install-scripts/arch/.setup.sh
 
 sudo pacman -S hyprland hypridle hyprlock hyprpaper waybar hyprpolkitagent swaync blueman alsa-utils bluez brightnessctl pavucontrol pamixer hyprlauncher hyprtoolkit hyprutils
-yay -S hyprshot wlogout
+yay -S hyprshot wlogout inotify-tools
 
 stow hypr
 
