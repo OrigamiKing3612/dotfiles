@@ -1,3 +1,5 @@
+local util               = require("hyprland.util")
+
 local mod                = "SUPER"
 local terminal           = "ghostty"
 local fileManager        = "nautilus"
@@ -79,6 +81,17 @@ hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind(mod .. " + semicolon", hl.dsp.submap("service"))
 hl.bind(mod .. " + r", hl.dsp.submap("resize"))
+
+hl.bind(mod .. " + Y",
+    function()
+        util.test("Hello from Hyprland Lua API!")
+        hl.dsp.exec_cmd("hyprctl reload")
+    end)
+
+hl.bind(mod .. " + SHIFT + Y",
+    function()
+        hl.monitor({ output = "eDP-1", disabled = true })
+    end)
 
 hl.define_submap("service", function()
     hl.bind("v", function()
