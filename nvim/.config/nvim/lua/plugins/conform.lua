@@ -6,7 +6,6 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			rust = { "rustfmt", lsp_format = "fallback" },
-			javascript = { "eslint_d", stop_after_first = true },
 			swift = { "swiftformat" },
 			bash = { "shfmt" },
 			yaml = { "yamlfmt" },
@@ -17,6 +16,13 @@ return {
 				"templ",
 				"injected",
 			},
+
+			javascript = { "oxfmt" },
+			javascriptreact = { "oxfmt" },
+			typescript = { "oxfmt" },
+			typescriptreact = { "oxfmt" },
+			json = { "oxfmt" },
+			vue = { "oxfmt" },
 		},
 		formatters = {
 			lsp = {

@@ -17,6 +17,9 @@ return {
 	---@type snacks.Config
 	opts = {
 		-- image = {},
+		layout = {
+			show = true,
+		},
 		picker = {
 			layouts = {
 				telescope = {

@@ -126,10 +126,10 @@ if type silicon &>/dev/null; then
     alias silicon="silicon --theme=\"~/dotfiles/bat/.config/bat/themes/Catppuccin Mocha.tmTheme\""
 fi
 
-export JAVA_HOME=/usr/lib/jvm/jdk-21-oracle-x64/
-
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"                   # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 
 export PATH="$PATH:/opt/nvim/bin:/opt/swift/bin"
-eval "$(starship init bash)"
+if type starship &>/dev/null; then
+    eval "$(starship init bash)"
+fi

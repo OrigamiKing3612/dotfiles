@@ -70,8 +70,8 @@ npm install -g tree-sitter-cli
 curl -sS https://starship.rs/install.sh | sh -s -- -y
 
 # tmux
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-git clone -b v2.1.3 https://github.com/catppuccin/tmux.git ~/.tmux/plugins/catppuccin/tmux
+git clone https://github.com/tmux-plugins/tpm ~/.local/share/tmux/plugins/tpm
+git clone -b v2.1.3 https://github.com/catppuccin/tmux.git ~/.local/share/tmux/plugins/catppuccin/tmux
 
 # vim (don't install beucase different versions)
 # curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim

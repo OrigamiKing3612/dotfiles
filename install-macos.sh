@@ -36,6 +36,7 @@ nvm install 25
 npm install -g tree-sitter-cli
 
 # tmux
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+git clone https://github.com/tmux-plugins/tpm ~/.local/share/tmux/plugins/tpm
+git clone -b v2.1.3 https://github.com/catppuccin/tmux.git ~/.local/share/tmux/plugins/catppuccin/tmux
 
 source ~/.zshrc
