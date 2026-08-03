@@ -5,6 +5,7 @@
 [core]
     autocrlf = input
     excludesfile = ~/.gitignore_global
+	editor = nvim
 [filter "lfs"]
     clean = git-lfs clean -- %f
     smudge = git-lfs smudge -- %f
@@ -16,3 +17,8 @@
 	gpgsign = true
 [tag]
 	gpgSign = true
+[merge]
+	tool = nvimdiff
+[mergetool]
+	keepBackup = false
+	prompt = false

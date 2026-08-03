@@ -1,6 +1,6 @@
 return {
 	"windwp/nvim-ts-autotag",
-	event = "BufRead",
+	event = "VeryLazy",
 	opts = {
 		opts = {
 			enable_close = true,

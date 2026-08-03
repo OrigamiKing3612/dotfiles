@@ -1,6 +1,7 @@
 local vue_language_server_path = vim.fn.stdpath("data") .. "/mason/packages/vue-language-server"
 local vue_typescript_plugin_path = vue_language_server_path .. "/node_modules/@vue/typescript-plugin"
 local tsserver_filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" }
+-- local tsserver_filetypes = { "typescriptreact", "vue" }
 local vue_plugin = {
 	name = "@vue/typescript-plugin",
 	location = vue_typescript_plugin_path,
@@ -111,7 +112,8 @@ return {
 				cssls = {},
 				templ = {},
 				astro = {},
-				["ast-grep"] = {},
+				-- ["ast-grep"] = {},
+				-- ast_grep = {},
 			}
 
 			for server, config in pairs(servers) do

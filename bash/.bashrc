@@ -21,6 +21,7 @@ export CARGO_HOME="$XDG_DATA_HOME/cargo"
 
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
+export GPG_TTY=$(tty)
 
 export FZF_DEFAULT_OPTS=" \
 --color=bg+:#313244,bg:#1E1E2E,spinner:#F5E0DC,hl:#89B4FA \
