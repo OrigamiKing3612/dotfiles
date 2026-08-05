@@ -17,10 +17,13 @@ vim.o.linebreak = true
 
 vim.o.swapfile = false
 vim.o.backup = false
-vim.o.undodir = vim.fn.stdpath("config") .. "undodir"
+vim.o.undodir = vim.fn.stdpath("data") .. "/undodir"
 vim.o.undofile = true
+vim.o.autoread = true
+-- vim.o.cmdheight = 0
+vim.o.laststatus = 3
 
-vim.o.spellfile = vim.fn.stdpath("config") .. "spell/en.utf-8.add"
+vim.o.spellfile = vim.fn.stdpath("data") .. "/spell/en.utf-8.add"
 vim.o.spelllang = "en_us"
 vim.o.spell = false
 
@@ -51,7 +54,7 @@ vim.o.pumborder = "rounded"
 vim.o.winborder = "rounded"
 vim.o.pumblend = 20
 vim.o.winblend = 20
-vim.opt.synmaxcol = 500
+vim.o.synmaxcol = 500
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
@@ -70,4 +73,19 @@ vim.g.clipboard = {
 
 vim.diagnostic.config({
 	update_in_insert = false,
+	virtual_text = true,
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = " ",
+			[vim.diagnostic.severity.WARN] = " ",
+			[vim.diagnostic.severity.INFO] = " ",
+			[vim.diagnostic.severity.HINT] = "󰌵 ",
+		},
+		linehl = {
+			[vim.diagnostic.severity.ERROR] = "Error",
+			[vim.diagnostic.severity.WARN] = "Warn",
+			[vim.diagnostic.severity.INFO] = "Info",
+			[vim.diagnostic.severity.HINT] = "Hint",
+		},
+	},
 })

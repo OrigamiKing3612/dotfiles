@@ -1,10 +1,10 @@
 return {
 	{ "nvim-lua/plenary.nvim" },
 	{ "nvim-tree/nvim-web-devicons" },
-	{
-		"rushjs1/nuxt-goto.nvim",
-		ft = "vue",
-	},
+	-- {
+	-- 	"rushjs1/nuxt-goto.nvim",
+	-- 	ft = "vue",
+	-- },
 	{
 		"chrisgrieser/nvim-spider",
 		lazy = true,
@@ -24,5 +24,4 @@ return {
 		"davidmh/mdx.nvim",
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
 	},
-	{ "ngynkvn/gotmpl.nvim", opts = {} },
 }

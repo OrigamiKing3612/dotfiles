@@ -15,10 +15,10 @@ vim.o.wrap = false
 
 vim.o.swapfile = false
 vim.o.backup = false
-vim.o.undodir = vim.fn.stdpath("config") .. "undodir"
 vim.o.undofile = true
+vim.o.autoread = true
+vim.o.laststatus = 3
 
-vim.o.spellfile = vim.fn.stdpath("config") .. "spell/en.utf-8.add"
 vim.o.spelllang = "en_us"
 vim.o.spell = false
 

@@ -1,7 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
-vim.o.nu = true
+vim.o.number = true
 vim.o.relativenumber = true
 
 vim.o.tabstop = 4
@@ -15,10 +15,8 @@ vim.o.wrap = false
 
 vim.o.swapfile = false
 vim.o.backup = false
-vim.o.undodir = vim.fn.stdpath("config") .. "undodir"
 vim.o.undofile = true
 
-vim.o.spellfile = vim.fn.stdpath("config") .. "spell/en.utf-8.add"
 vim.o.spelllang = "en_us"
 vim.o.spell = false
 
@@ -29,7 +27,8 @@ vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
-vim.o.updatetime = 300
+vim.o.updatetime = 250
+vim.o.timeoutlen = 300
 
 vim.o.colorcolumn = ""
 vim.o.termguicolors = true
@@ -52,3 +51,22 @@ vim.g.clipboard = {
 		["*"] = require("vim.ui.clipboard.osc52").paste("*"),
 	},
 }
+
+vim.diagnostic.config({
+	update_in_insert = false,
+	virtual_text = true,
+	signs = {
+		text = {
+			[vim.diagnostic.severity.ERROR] = " ",
+			[vim.diagnostic.severity.WARN] = " ",
+			[vim.diagnostic.severity.INFO] = " ",
+			[vim.diagnostic.severity.HINT] = "󰌵 ",
+		},
+		linehl = {
+			[vim.diagnostic.severity.ERROR] = "Error",
+			[vim.diagnostic.severity.WARN] = "Warn",
+			[vim.diagnostic.severity.INFO] = "Info",
+			[vim.diagnostic.severity.HINT] = "Hint",
+		},
+	},
+})

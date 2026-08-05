@@ -63,11 +63,6 @@ return {
 			"saghen/blink.cmp",
 			"mason-org/mason.nvim",
 		},
-		opts = {
-			diagnostics = {
-				virtual_text = false,
-			},
-		},
 		config = function()
 			local servers = {
 				lua_ls = {

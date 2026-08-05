@@ -6,14 +6,14 @@ local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
 local OrigamiGroup = augroup("Origami", {})
-local yank_group = augroup("HighlightYank", {})
+local YankGroup = augroup("HighlightYank", {})
 
 function R(name)
 	require("plenary.reload").reload_module(name)
 end
 
 autocmd("TextYankPost", {
-	group = yank_group,
+	group = YankGroup,
 	pattern = "*",
 	callback = function()
 		vim.highlight.on_yank({
@@ -75,4 +75,14 @@ autocmd({ "BufRead", "FileType" }, {
 	end,
 })
 
-vim.cmd("colorscheme catppuccin-mocha")
+autocmd("ColorScheme", {
+	group = OrigamiGroup,
+	pattern = "*",
+	callback = function()
+		vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
+		vim.api.nvim_set_hl(0, "NeoTreeStatusLine", { bg = "NONE", fg = "NONE" })
+		vim.api.nvim_set_hl(0, "NeoTreeStatusLineNC", { bg = "NONE", fg = "NONE" })
+	end,
+})
+
+vim.cmd("colorscheme catppuccin")
