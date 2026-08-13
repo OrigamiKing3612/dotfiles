@@ -49,6 +49,7 @@ if type silicon &>/dev/null; then
 fi
 
 source ~/dotfiles/.extra_files/zsh_syntax_highlighting.zsh
+source ~/dotfiles/.extra_files/pnpm_completions.zsh
 
 # Zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -85,7 +86,7 @@ if type brew &>/dev/null; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-fpath=($HOME/.docker/completions $fpath)
+fpath=($HOME/$DOCKER_CONFIG/completions $fpath)
 
 autoload -Uz compinit && compinit
 zinit cdreplay -q

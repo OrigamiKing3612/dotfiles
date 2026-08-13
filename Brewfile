@@ -165,8 +165,6 @@ cask "nikitabobko/tap/aerospace"
 cask "betterdisplay"
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
 # Slicer and cloud services for some Creality FDM 3D printers
 cask "creality-print"
 # App to build and share containerised applications and microservices
@@ -185,6 +183,8 @@ cask "obsidian"
 cask "tailscale-app"
 # Zero trust network access platform
 cask "twingate"
+# Connect to Windows
+cask "windows-app"
 # Full-featured companion app to the YubiKey
 cask "yubico-authenticator"
 go "github.com/air-verse/air"
