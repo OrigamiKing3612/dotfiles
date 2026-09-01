@@ -1,5 +1,5 @@
 vim.pack.add({
-	{ src = "laytan/cloak.nvim" },
+	{ src = "https://github.com/laytan/cloak.nvim" },
 })
 
 require("cloak").setup({
