@@ -148,5 +148,6 @@ fi
 # bun
 export PATH="$PATH:$CARGO_HOME/bin:$HOME/go/bin:$PNPM_HOME:$BUN_INSTALL/bin"
 
-# Vite+ bin (https://viteplus.dev)
-. "$HOME/.vite-plus/env"
+if [ -f "$HOME/.config/vite-plus/env" ]; then
+    . "$HOME/.config/vite-plus/env"
+fi

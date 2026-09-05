@@ -29,6 +29,7 @@ return {
 		"mason-org/mason.nvim",
 		cmd = "Mason",
 		opts = {
+			PATH = "append",
 			ui = {
 				icons = {
 					package_installed = "✓",
@@ -94,15 +95,15 @@ return {
 				docker_compose_language_service = {},
 				jdtls = {},
 				jsonls = {},
-				sourcekit = {
-					capabilities = {
-						workspace = {
-							didChangeWatchedFiles = {
-								dynamicRegistration = true,
-							},
-						},
-					},
-				},
+				-- sourcekit = {
+				-- 	capabilities = {
+				-- 		workspace = {
+				-- 			didChangeWatchedFiles = {
+				-- 				dynamicRegistration = true,
+				-- 			},
+				-- 		},
+				-- 	},
+				-- },
 				bashls = {},
 				cssls = {},
 				templ = {},

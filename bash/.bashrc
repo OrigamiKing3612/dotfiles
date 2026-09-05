@@ -134,3 +134,7 @@ export PATH="$PATH:/opt/nvim/bin:/opt/swift/bin"
 if type starship &>/dev/null; then
     eval "$(starship init bash)"
 fi
+
+if [ -f "$HOME/.config/vite-plus/env" ]; then
+    . "$HOME/.config/vite-plus/env"
+fi
