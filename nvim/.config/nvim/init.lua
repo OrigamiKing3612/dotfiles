@@ -2,14 +2,12 @@ require("set")
 require("lazy_init")
 require("remap")
 
-local augroup = vim.api.nvim_create_augroup
 local autocmd = vim.api.nvim_create_autocmd
 
-local OrigamiGroup = augroup("Origami", {})
-local YankGroup = augroup("HighlightYank", {})
+local OrigamiGroup = vim.api.nvim_create_augroup("Origami", {})
 
 autocmd("TextYankPost", {
-	group = YankGroup,
+	group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
 	pattern = "*",
 	callback = function()
 		vim.highlight.on_yank({
@@ -35,39 +33,46 @@ autocmd("BufWritePre", {
 	end,
 })
 
-autocmd({ "BufRead", "FileType" }, {
-	group = OrigamiGroup,
-	desc = "Enable Treesitter",
-	callback = function(event)
-		local bufnr = event.buf
-		local filetype = vim.api.nvim_get_option_value("filetype", { buf = bufnr })
+local function treesitter_try_attach(buf, language)
+	if not vim.treesitter.language.add(language) then
+		return
+	end
 
-		if filetype == "" then
+	vim.treesitter.start(buf, language)
+
+	-- Enable treesitter based folds
+	-- For more info on folds see `:help folds`
+	-- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+	-- vim.wo.foldmethod = 'expr'
+
+	local has_indent_query = vim.treesitter.query.get(language, "indents") ~= nil
+
+	if has_indent_query then
+		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+	end
+end
+
+local available_parsers = require("nvim-treesitter").get_available()
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		local buf, filetype = args.buf, args.match
+
+		local language = vim.treesitter.language.get_lang(filetype)
+		if not language then
 			return
 		end
 
-		-- Get parser name based on filetype
-		local parser_name = vim.treesitter.language.get_lang(filetype)
-		if not parser_name then
-			vim.notify(vim.inspect("No treesitter parser found for filetype: " .. filetype), vim.log.levels.WARN)
-			return
+		local installed_parsers = require("nvim-treesitter").get_installed("parsers")
+
+		if vim.tbl_contains(installed_parsers, language) then
+			treesitter_try_attach(buf, language)
+		elseif vim.tbl_contains(available_parsers, language) then
+			require("nvim-treesitter").install(language):await(function()
+				treesitter_try_attach(buf, language)
+			end)
+		else
+			treesitter_try_attach(buf, language)
 		end
-
-		-- Try to get existing parser
-		local parser_configs = require("nvim-treesitter.parsers")
-		if not parser_configs[parser_name] then
-			return -- Parser not available, skip silently
-		end
-
-		vim.treesitter.start(bufnr, parser_name)
-		vim.bo[bufnr].syntax = "ON"
-
-		-- vim.wo.foldlevel = 99
-		-- vim.wo.foldmethod = "expr"
-		-- vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-		-- vim.wo.foldtext = "v:lua.vim.treesitter.foldtext()"
-
-		vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 	end,
 })
 

@@ -35,7 +35,7 @@ vim.o.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
 vim.o.updatetime = 250
-vim.o.timeoutlen = 300
+vim.o.timeoutlen = 250
 
 vim.o.inccommand = "split"
 
@@ -59,15 +59,18 @@ vim.o.synmaxcol = 500
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+vim.o.modeline = false
+
+local osc52 = require("vim.ui.clipboard.osc52")
 vim.g.clipboard = {
 	name = "OSC 52",
 	copy = {
-		["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-		["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+		["+"] = osc52.copy("+"),
+		["*"] = osc52.copy("*"),
 	},
 	paste = {
-		["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-		["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+		["+"] = osc52.paste("+"),
+		["*"] = osc52.paste("*"),
 	},
 }
 
