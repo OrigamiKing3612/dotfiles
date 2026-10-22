@@ -55,10 +55,10 @@ brew "pango"
 brew "ghostscript"
 # Distributed revision control system
 brew "git"
-# Open source programming language to build simple/reliable/efficient software
-brew "go"
 # CLI to streamline Go project setup with standardized structure
 brew "go-blueprint"
+# Fast linters runner for Go
+brew "golangci-lint"
 # Improved top (interactive process viewer)
 brew "htop"
 # Tools and libraries to manipulate images in select formats
@@ -97,6 +97,8 @@ brew "nushell"
 brew "opensc"
 # OpenBSD freely-licensed SSH connectivity tools
 brew "openssh"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@4"
 # CLI for Postgres with auto-completion and syntax highlighting
 brew "pgcli"
 # PostgreSQL syntax beautifier
@@ -153,8 +155,6 @@ brew "yt-dlp"
 brew "yubico-piv-tool"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# Fast linters runner for Go.
-brew "golangci/tap/golangci-lint"
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun"
 # Stylesheet Preprocessor
@@ -179,6 +179,8 @@ cask "ghostty"
 cask "karabiner-elements"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Control your tools with a few keystrokes
+cask "raycast"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
 # Zero trust network access platform
@@ -188,10 +190,12 @@ cask "windows-app"
 # Full-featured companion app to the YubiKey
 cask "yubico-authenticator"
 go "github.com/air-verse/air"
+go "dev.gaijin.team/go/exhaustruct/v5/cmd/exhaustruct"
 go "github.com/melkeydev/go-blueprint"
 go "golang.org/x/tools/cmd/goimports"
+go "github.com/segmentio/golines"
 go "golang.org/x/tools/gopls"
 go "honnef.co/go/tools/cmd/staticcheck"
 go "github.com/a-h/templ/cmd/templ"
 go "golang.org/x/website/tour"
-npm "pnpm"
+npm "corepack"

@@ -147,7 +147,7 @@ if.app-id = 'com.apple.mail'
 run = 'layout floating'
 
 [[on-window-detected]]
-if.app-id = 'com.apple.Preview'
+if.app-id = 'com.apple.campo'
 run = 'layout floating'
 
 [workspace-to-monitor-force-assignment]

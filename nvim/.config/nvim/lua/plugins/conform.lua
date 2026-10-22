@@ -12,24 +12,44 @@ return {
 			go = { "goimports", "gopls" },
 			scss = { "cssls" },
 			css = { "cssls" },
-			templ = {
-				"templ",
-				"injected",
-			},
+			templ = { "templ", "injected" },
 
-			javascript = { "oxfmt" },
-			javascriptreact = { "oxfmt" },
-			typescript = { "oxfmt" },
-			typescriptreact = { "oxfmt" },
-			json = { "oxfmt" },
-			vue = { "oxfmt" },
+			javascript = { "vite_plus", "oxfmt", stop_after_first = true },
+			javascriptreact = { "vite_plus", "oxfmt", stop_after_first = true },
+			typescript = { "vite_plus", "oxfmt", stop_after_first = true },
+			typescriptreact = { "vite_plus", "oxfmt", stop_after_first = true },
+			json = { "vite_plus", "oxfmt", stop_after_first = true },
+			vue = { "vite_plus", "oxfmt", stop_after_first = true },
 		},
+
 		formatters = {
-			lsp = {
-				inherit = true,
+			vite_plus = {
+				command = "vp",
+				args = { "fmt", "--stdin-filepath", "$FILENAME" },
+				stdin = true,
+
+				cwd = function(self, ctx)
+					return require("conform.util").root_file({
+						"vite.config.ts",
+						"vite.config.js",
+						"vite.config.mts",
+					})(self, ctx)
+				end,
+
+				condition = function(ctx)
+					return vim.fs.find({
+						"vite.config.ts",
+						"vite.config.js",
+						"vite.config.mts",
+					}, {
+						path = ctx.filename,
+						upward = true,
+					})[1] ~= nil
+				end,
 			},
 		},
 	},
+
 	init = function()
 		vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 	end,

@@ -21,4 +21,7 @@
 	tool = nvimdiff
 [mergetool]
 	keepBackup = false
-	prompt = false
+    prompt = false
+[rerere]
+	enabled = true
+	autoupdate = true
