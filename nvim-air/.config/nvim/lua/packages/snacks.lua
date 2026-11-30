@@ -35,7 +35,7 @@ require("snacks").setup({
 		layout = "telescope",
 	},
 	input = {
-		enable = true,
+		enabled = true,
 		relative = "cursor",
 		row = -3,
 		col = 0,
@@ -47,10 +47,10 @@ require("snacks").setup({
 		},
 	},
 	git = {
-		enable = true,
+		enabled = false,
 	},
 	words = {
-		enable = true,
+		enabled = false,
 	},
 	win = {
 		border = "rounded",

@@ -1,3 +1,15 @@
+local is_inside_work_tree = {}
+
+---@return boolean
+local function IsInGit()
+	local cwd = vim.fn.getcwd()
+	if is_inside_work_tree[cwd] == nil then
+		vim.fn.system("git rev-parse --is-inside-work-tree")
+		is_inside_work_tree[cwd] = vim.v.shell_error == 0
+	end
+	return is_inside_work_tree[cwd]
+end
+
 return {
 	"folke/snacks.nvim",
 	priority = 1001,
@@ -39,7 +51,7 @@ return {
 			layout = "telescope",
 		},
 		input = {
-			enable = true,
+			enabled = true,
 			relative = "cursor",
 			row = -3,
 			col = 0,
@@ -51,10 +63,10 @@ return {
 			},
 		},
 		git = {
-			enable = true,
+			enabled = false,
 		},
 		words = {
-			enable = true,
+			enabled = false,
 		},
 		win = {
 			border = "rounded",
@@ -68,6 +80,20 @@ return {
 		},
 	},
 	keys = {
+		{
+			"<leader>bd",
+			function()
+				Snacks.bufdelete()
+			end,
+			desc = "Delete buffer (keep window)",
+		},
+		{
+			"<leader>bo",
+			function()
+				Snacks.bufdelete.other()
+			end,
+			desc = "Delete other buffers",
+		},
 		{
 			"<leader>lg",
 			function()
@@ -93,14 +119,7 @@ return {
 		{
 			"<leader>ff",
 			function()
-				local is_inside_work_tree = {}
-				local cwd = vim.fn.getcwd()
-				if is_inside_work_tree[cwd] == nil then
-					vim.fn.system("git rev-parse --is-inside-work-tree")
-					is_inside_work_tree[cwd] = vim.v.shell_error == 0
-				end
-
-				if is_inside_work_tree[cwd] then
+				if IsInGit() then
 					Snacks.picker.git_files()
 				else
 					Snacks.picker.files()
@@ -111,14 +130,7 @@ return {
 		{
 			"<leader>fg",
 			function()
-				local is_inside_work_tree = {}
-				local cwd = vim.fn.getcwd()
-				if is_inside_work_tree[cwd] == nil then
-					vim.fn.system("git rev-parse --is-inside-work-tree")
-					is_inside_work_tree[cwd] = vim.v.shell_error == 0
-				end
-
-				if is_inside_work_tree[cwd] then
+				if IsInGit() then
 					Snacks.picker.git_grep()
 				else
 					Snacks.picker.grep()

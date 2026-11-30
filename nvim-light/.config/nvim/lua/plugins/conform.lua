@@ -5,12 +5,7 @@ return {
 	opts = {
 		formatters_by_ft = {
 			bash = { "shfmt" },
-			yaml = { "yamlfmt" },
-		},
-		formatters = {
-			lsp = {
-				inherit = true,
-			},
+			yaml = { lsp_format = "prefer" },
 		},
 	},
 	init = function()

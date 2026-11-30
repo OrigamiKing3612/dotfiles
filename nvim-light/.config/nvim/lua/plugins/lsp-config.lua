@@ -17,9 +17,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(event)
-        local client = vim.lsp.get_client_by_id(event)
+        local client = vim.lsp.get_client_by_id(event.data.client_id)
         if client ~= nil and client:supports_method("textDocument/completion") then
             vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
+        end
+        if client and client:supports_method("textDocument/inlayHint", event.buf) then
+            vim.keymap.set("n", "<leader>ih", function()
+                local filter = { bufnr = event.buf }
+                vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+            end, { buffer = event.buf, desc = "Toggle inlay hints" })
         end
     end,
 })
@@ -33,7 +39,8 @@ return {
     },
     {
         "mason-org/mason-lspconfig.nvim",
-        opts = {},
+        -- Only start the servers enabled above, not everything installed via Mason.
+        opts = { automatic_enable = false },
     },
     {
         "neovim/nvim-lspconfig",

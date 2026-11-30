@@ -1,13 +1,13 @@
 vim.keymap.set("", "<C-z>", "<nop>", { noremap = true, silent = true })
 
-vim.keymap.set({ "n", "v", "x" }, "j", "gj")
-vim.keymap.set({ "n", "v", "x" }, "k", "gk")
+vim.keymap.set({ "n", "x" }, "j", "gj")
+vim.keymap.set({ "n", "x" }, "k", "gk")
 
-vim.keymap.set({ "n", "v", "x" }, "<leader>L", ":Lazy<CR>")
+vim.keymap.set("n", "<leader>L", "<cmd>Lazy<CR>")
 
 -- move lines up and down
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 
 -- remove the \n at the end of line
 vim.keymap.set("n", "J", "mzJ`z")
@@ -22,9 +22,9 @@ vim.keymap.set("n", "N", "Nzzzv")
 
 -- in Visual Line mode, copy and paste a line
 vim.keymap.set("x", "<leader>p", [["_dP]])
-vim.keymap.set("v", "p", '"_dP')
+vim.keymap.set("x", "p", "P") -- visual P replaces without yanking
 
-vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
+vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
 vim.keymap.set("n", "<leader>Y", '"+Y')
 
 vim.keymap.set("n", "Q", "<nop>")
