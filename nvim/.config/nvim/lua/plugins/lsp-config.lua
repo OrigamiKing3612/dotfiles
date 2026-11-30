@@ -8,12 +8,18 @@ local vue_plugin = {
 	languages = { "vue" },
 	configNamespace = "typescript",
 }
+local astro_plugin = {
+	name = "@astrojs/ts-plugin",
+	location = vim.fn.stdpath("data") .. "/mason/packages/astro-language-server/node_modules/@astrojs/ts-plugin",
+	enableForWorkspaceTypeScriptVersions = true,
+}
 local vtsls_config = {
 	settings = {
 		vtsls = {
 			tsserver = {
 				globalPlugins = {
 					vue_plugin,
+					astro_plugin,
 				},
 			},
 		},
@@ -54,7 +60,12 @@ return {
 				"dockerls",
 				"docker_compose_language_service",
 				"vtsls",
+				"astro",
+				"eslint",
 			},
+			-- Only enable servers listed in `servers` below (plus vtsls/vue_ls above),
+			-- not every LSP that happens to be installed through Mason.
+			automatic_enable = false,
 		},
 	},
 	{
@@ -108,6 +119,12 @@ return {
 				cssls = {},
 				templ = {},
 				astro = {},
+				eslint = {},
+				oxlint = {},
+				html = {},
+				css_variables = {},
+				postgres_lsp = {},
+				gh_actions_ls = {},
 				-- ["ast-grep"] = {},
 				-- ast_grep = {},
 			}
@@ -130,6 +147,12 @@ return {
 					vim.keymap.set("n", "<leader>fd", Snacks.picker.diagnostics, opts)
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
+					if client and client:supports_method("textDocument/inlayHint", event.buf) then
+						vim.keymap.set("n", "<leader>ih", function()
+							local filter = { bufnr = event.buf }
+							vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+						end, { buffer = event.buf, desc = "Toggle inlay hints" })
+					end
 					if client and client:supports_method("textDocument/documentHighlight", event.buf) then
 						local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
 						vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {

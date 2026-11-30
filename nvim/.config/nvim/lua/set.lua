@@ -61,6 +61,8 @@ vim.g.loaded_netrwPlugin = 1
 
 vim.o.modeline = false
 
+vim.g.editorconfig = true
+
 local osc52 = require("vim.ui.clipboard.osc52")
 vim.g.clipboard = {
 	name = "OSC 52",

@@ -16,18 +16,58 @@ autocmd("TextYankPost", {
 	end,
 })
 
+-- :FormatToggle turns format-on-save off/on for the current buffer,
+-- :FormatToggle! does it globally. Also skips trailing-whitespace stripping.
+local function autoformat_enabled(buf)
+	return not (vim.g.disable_autoformat or vim.b[buf].disable_autoformat)
+end
+
+vim.api.nvim_create_user_command("FormatToggle", function(cmd)
+	local scope, state
+	if cmd.bang then
+		vim.g.disable_autoformat = not vim.g.disable_autoformat
+		scope, state = "globally", vim.g.disable_autoformat
+	else
+		vim.b.disable_autoformat = not vim.b.disable_autoformat
+		scope, state = "for this buffer", vim.b.disable_autoformat
+	end
+	vim.notify(("Format on save %s %s"):format(state and "disabled" or "enabled", scope))
+end, { bang = true, desc = "Toggle format on save (! for global)" })
+
 autocmd({ "BufWritePre" }, {
 	group = OrigamiGroup,
 	pattern = "*",
-	command = [[%s/\s\+$//e]],
+	callback = function(args)
+		if autoformat_enabled(args.buf) then
+			vim.cmd([[keeppatterns %s/\s\+$//e]])
+		end
+	end,
 })
 
 autocmd("BufWritePre", {
 	group = OrigamiGroup,
 	pattern = "*",
 	callback = function(args)
+		if not autoformat_enabled(args.buf) then
+			return
+		end
+		-- Projects with an ESLint config get `eslint --fix` through the ESLint LSP
+		-- (it only attaches when an eslint.config.* is found) instead of conform.
+		local eslint = vim.lsp.get_clients({ bufnr = args.buf, name = "eslint" })[1]
+		if eslint then
+			eslint:request_sync("workspace/executeCommand", {
+				command = "eslint.applyAllFixes",
+				arguments = {
+					{
+						uri = vim.uri_from_bufnr(args.buf),
+						version = vim.lsp.util.buf_versions[args.buf],
+					},
+				},
+			}, 5000, args.buf)
+			return
+		end
 		require("conform").format({
-			lsp_fallback = true,
+			lsp_format = "fallback",
 			bufnr = args.buf,
 		})
 	end,
@@ -48,7 +88,7 @@ local function treesitter_try_attach(buf, language)
 	local has_indent_query = vim.treesitter.query.get(language, "indents") ~= nil
 
 	if has_indent_query then
-		vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		vim.bo[buf].indentexpr ="v:lua.require'nvim-treesitter'.indentexpr()"
 	end
 end
 

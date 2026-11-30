@@ -14,6 +14,7 @@ return {
 			"javascriptreact",
 			"typescriptreact",
 			"vue",
+			"astro",
 			"xml",
 			"svg",
 		},

@@ -13,7 +13,7 @@ return {
 		history = true,
 		-- updateevents = "TextChanged,TextChangedI",
 	},
-	config = function(opts)
+	config = function(_, opts)
 		require("luasnip").config.set_config(opts)
 
 		-- vscode format

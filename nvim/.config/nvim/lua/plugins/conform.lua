@@ -8,10 +8,10 @@ return {
 			rust = { "rustfmt", lsp_format = "fallback" },
 			swift = { "swiftformat" },
 			bash = { "shfmt" },
-			yaml = { "yamlfmt" },
-			go = { "goimports", "gopls" },
-			scss = { "cssls" },
-			css = { "cssls" },
+			yaml = { lsp_format = "prefer" },
+			go = { "goimports" },
+			scss = { lsp_format = "prefer" },
+			css = { lsp_format = "prefer" },
 			templ = { "templ", "injected" },
 
 			javascript = { "vite_plus", "oxfmt", stop_after_first = true },
@@ -19,6 +19,7 @@ return {
 			typescript = { "vite_plus", "oxfmt", stop_after_first = true },
 			typescriptreact = { "vite_plus", "oxfmt", stop_after_first = true },
 			json = { "vite_plus", "oxfmt", stop_after_first = true },
+			astro = { lsp_format = "prefer" },
 			vue = { "vite_plus", "oxfmt", stop_after_first = true },
 		},
 

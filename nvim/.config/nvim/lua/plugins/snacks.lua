@@ -1,6 +1,7 @@
+local is_inside_work_tree = {}
+
 ---@return boolean
-function IsInGit()
-	local is_inside_work_tree = {}
+local function IsInGit()
 	local cwd = vim.fn.getcwd()
 	if is_inside_work_tree[cwd] == nil then
 		vim.fn.system("git rev-parse --is-inside-work-tree")
@@ -86,6 +87,20 @@ return {
 		},
 	},
 	keys = {
+		{
+			"<leader>bd",
+			function()
+				Snacks.bufdelete()
+			end,
+			desc = "Delete buffer (keep window)",
+		},
+		{
+			"<leader>bo",
+			function()
+				Snacks.bufdelete.other()
+			end,
+			desc = "Delete other buffers",
+		},
 		{
 			"<leader>lg",
 			function()
