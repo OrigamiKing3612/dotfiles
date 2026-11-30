@@ -1,5 +1,6 @@
-export OPENSSL_INCLUDE_DIR=/usr/local/opt/openssl/include
-export OPENSSL_LIB_DIR=/usr/local/opt/openssl/lib
+# Keep PATH/FPATH free of duplicates
+typeset -U path fpath
+
 export EDITOR="nvim"
 
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -12,7 +13,6 @@ export NODE_REPL_HISTORY="$XDG_DATA_HOME/node_repl_history"
 export COREPACK_HOME="$XDG_DATA_HOME/node/corepack"
 export PNPM_HOME="$XDG_DATA_HOME/pnpm"
 export NVM_DIR="$XDG_DATA_HOME/nvm"
-export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 
 export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
@@ -38,6 +38,7 @@ if type silicon &>/dev/null; then
     alias silicon="silicon --theme=\"~/dotfiles/bat/.config/bat/themes/Catppuccin Mocha.tmTheme\""
 fi
 
+# Catppuccin styles; must be set before zsh-syntax-highlighting loads
 source ~/dotfiles/.extra_files/zsh_syntax_highlighting.zsh
 
 # Zinit
@@ -47,25 +48,22 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-zinit light Aloxaf/fzf-tab
+# Extra completion definitions have to be on fpath before compinit runs
+zinit ice depth=1; zinit light zsh-users/zsh-completions
 
-HISTSIZE=5000
+HISTSIZE=20000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
 
 bindkey -e
 
-setopt appendhistory
 setopt sharehistory
+setopt extended_history
 setopt hist_ignore_space
-setopt hist_ignore_dups
+setopt hist_ignore_all_dups
 setopt hist_save_no_dups
-setopt hist_ignore_dups
 setopt hist_find_no_dups
+setopt hist_reduce_blanks
 
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
@@ -74,10 +72,17 @@ zstyle ':completion:*' menu no
 autoload -U compinit && compinit
 zinit cdreplay -q
 
+# Loaded after the first prompt (turbo), in this order:
+# fzf-tab after compinit, autosuggestions next, syntax highlighting last.
+zinit wait lucid depth=1 light-mode for \
+    Aloxaf/fzf-tab \
+    atload"_zsh_autosuggest_start" zsh-users/zsh-autosuggestions \
+    zsh-users/zsh-syntax-highlighting
+
 alias wget="wget --hsts-file=$XDG_DATA_HOME/wget-hsts"
 
-alias ls='ls --color=always'
-alias clean='~/clean.sh'
+alias ls='ls --color=auto'
+[[ -f ~/clean.sh ]] && alias clean='~/clean.sh'
 alias :q='exit'
 
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -85,7 +90,7 @@ alias :q='exit'
 
 export QT_QPA_PLATFORMTHEME=qt5ct
 
-export PATH="$PATH:/opt/swift/bin:$HOME/.local/bin/"
+path+=(/opt/swift/bin $HOME/.local/bin)
 if type fzf &>/dev/null; then
     eval "$(fzf --zsh)"
 fi
@@ -97,7 +102,7 @@ if type zoxide &>/dev/null; then
 fi
 
 if type eza &>/dev/null; then
-    alias ls='eza --color=always --group-directories-first'
+    alias ls='eza --color=auto --group-directories-first'
 fi
 
 if type sesh &>/dev/null; then
