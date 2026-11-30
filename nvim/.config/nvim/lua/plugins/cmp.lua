@@ -5,7 +5,9 @@ return {
 			"giuxtaposition/blink-cmp-copilot",
 		},
 		cmd = "Copilot",
-		event = "VeryLazy",
+		-- Start the copilot server (100-400MB each) only once you start typing,
+		-- not in every idle Neovim (e.g. all the panes tmux-resurrect reopens).
+		event = "InsertEnter",
 		opts = {
 			suggestion = { enabled = false },
 			panel = { enabled = false },

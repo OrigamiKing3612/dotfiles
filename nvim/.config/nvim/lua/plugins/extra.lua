@@ -17,8 +17,7 @@ return {
 	{ "christoomey/vim-tmux-navigator" },
 	{
 		"wakatime/vim-wakatime",
-		lazy = false,
-		event = { "BufReadPost", "BufNewFile" },
+		event = "VeryLazy",
 	},
 	{
 		"davidmh/mdx.nvim",

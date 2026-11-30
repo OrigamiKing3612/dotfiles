@@ -26,9 +26,6 @@ local vtsls_config = {
 	},
 	filetypes = tsserver_filetypes,
 }
-vim.lsp.config("vtsls", vtsls_config)
-vim.lsp.enable("vtsls")
-vim.lsp.enable("vue_ls")
 
 return {
 	{
@@ -47,7 +44,9 @@ return {
 	},
 	{
 		"mason-org/mason-lspconfig.nvim",
-		event = { "BufReadPre", "BufNewFile" },
+		-- Loaded right after the first screen; vim.lsp.enable() then attaches
+		-- servers to the buffers that are already open.
+		event = "VeryLazy",
 		dependencies = {
 			"mason-org/mason.nvim",
 			"neovim/nvim-lspconfig",
@@ -70,7 +69,7 @@ return {
 	},
 	{
 		"neovim/nvim-lspconfig",
-		event = { "BufReadPre", "BufNewFile" },
+		event = "VeryLazy",
 		dependencies = {
 			"saghen/blink.cmp",
 			"mason-org/mason.nvim",
@@ -128,6 +127,9 @@ return {
 				-- ["ast-grep"] = {},
 				-- ast_grep = {},
 			}
+
+			servers.vtsls = vtsls_config
+			servers.vue_ls = {}
 
 			for server, config in pairs(servers) do
 				vim.lsp.config(server, config)

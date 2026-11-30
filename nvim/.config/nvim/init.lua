@@ -74,7 +74,7 @@ autocmd("BufWritePre", {
 })
 
 local function treesitter_try_attach(buf, language)
-	if not vim.treesitter.language.add(language) then
+	if not vim.api.nvim_buf_is_valid(buf) or not vim.treesitter.language.add(language) then
 		return
 	end
 
@@ -85,7 +85,9 @@ local function treesitter_try_attach(buf, language)
 	-- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 	-- vim.wo.foldmethod = 'expr'
 
-	local has_indent_query = vim.treesitter.query.get(language, "indents") ~= nil
+	-- Only check that an indents query exists; parsing it here would cost ~7ms
+	-- per language (TS/JS) for nothing. It gets parsed on first indent instead.
+	local has_indent_query = #vim.treesitter.query.get_files(language, "indents") > 0
 
 	if has_indent_query then
 		vim.bo[buf].indentexpr ="v:lua.require'nvim-treesitter'.indentexpr()"
@@ -105,7 +107,16 @@ vim.api.nvim_create_autocmd("FileType", {
 		local installed_parsers = require("nvim-treesitter").get_installed("parsers")
 
 		if vim.tbl_contains(installed_parsers, language) then
-			treesitter_try_attach(buf, language)
+			if vim.v.vim_did_enter == 0 then
+				-- Files opened at startup: draw the screen first, then attach.
+				-- Building the highlight queries takes ~80ms for TS/JS and would
+				-- otherwise delay the first screen.
+				vim.schedule(function()
+					treesitter_try_attach(buf, language)
+				end)
+			else
+				treesitter_try_attach(buf, language)
+			end
 		elseif vim.tbl_contains(available_parsers, language) then
 			require("nvim-treesitter").install(language):await(function()
 				treesitter_try_attach(buf, language)
