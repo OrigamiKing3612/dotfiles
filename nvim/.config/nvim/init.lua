@@ -90,7 +90,7 @@ local function treesitter_try_attach(buf, language)
 	local has_indent_query = #vim.treesitter.query.get_files(language, "indents") > 0
 
 	if has_indent_query then
-		vim.bo[buf].indentexpr ="v:lua.require'nvim-treesitter'.indentexpr()"
+		vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 	end
 end
 
@@ -164,3 +164,10 @@ vim.cmd("colorscheme catppuccin-nvim")
 -- 		},
 -- 	},
 -- })
+
+-- for my ansible files. I keep them in ~/infrastructure, so I want them to be recognized as ansible files.
+vim.filetype.add({
+	pattern = {
+		[".*/infrastructure/.*%.ya?ml"] = "yaml.ansible",
+	},
+})

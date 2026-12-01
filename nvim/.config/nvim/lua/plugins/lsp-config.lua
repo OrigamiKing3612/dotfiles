@@ -126,6 +126,25 @@ return {
 				gh_actions_ls = {},
 				-- ["ast-grep"] = {},
 				-- ast_grep = {},
+				ansiblels = {
+					settings = {
+						ansible = {
+							ansible = {
+								path = "ansible",
+							},
+							executionEnvironment = {
+								enabled = false,
+							},
+							validation = {
+								enabled = true,
+								lint = {
+									enabled = true,
+									path = "ansible-lint",
+								},
+							},
+						},
+					},
+				},
 			}
 
 			servers.vtsls = vtsls_config

@@ -8,7 +8,7 @@ return {
 			rust = { "rustfmt", lsp_format = "fallback" },
 			swift = { "swiftformat" },
 			bash = { "shfmt" },
-			yaml = { lsp_format = "prefer" },
+			yaml = { "yamlfmt" },
 			go = { "goimports" },
 			scss = { lsp_format = "prefer" },
 			css = { lsp_format = "prefer" },
@@ -21,6 +21,7 @@ return {
 			json = { "vite_plus", "oxfmt", stop_after_first = true },
 			astro = { lsp_format = "prefer" },
 			vue = { "vite_plus", "oxfmt", stop_after_first = true },
+			["yaml.ansible"] = { "yamlfmt" },
 		},
 
 		formatters = {
