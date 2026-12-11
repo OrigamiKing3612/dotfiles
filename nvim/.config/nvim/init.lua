@@ -10,7 +10,7 @@ autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
 	pattern = "*",
 	callback = function()
-		vim.highlight.on_yank({
+		vim.highlight.hl_op({
 			timeout = 40,
 		})
 	end,
@@ -59,7 +59,7 @@ autocmd("BufWritePre", {
 				command = "eslint.applyAllFixes",
 				arguments = {
 					{
-						uri = vim.uri_from_bufnr(args.buf),
+						uri = vim.uri.from_buf(args.buf),
 						version = vim.lsp.util.buf_versions[args.buf],
 					},
 				},

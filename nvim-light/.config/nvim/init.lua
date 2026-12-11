@@ -16,7 +16,7 @@ autocmd("TextYankPost", {
 	group = YankGroup,
 	pattern = "*",
 	callback = function()
-		vim.highlight.on_yank({
+		vim.highlight.hl_op({
 			higroup = "IncSearch",
 			timeout = 40,
 		})

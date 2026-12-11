@@ -10,6 +10,8 @@ on-focus-changed = "move-mouse window-lazy-center"
 
 default-root-container-layout = 'tiles'
 
+experimental-native-tabs = true
+
 # exec-on-workspace-change = ['/bin/bash', '-c',
 #   'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 # ]

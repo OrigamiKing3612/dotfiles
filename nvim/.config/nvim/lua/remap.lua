@@ -27,7 +27,6 @@ vim.keymap.set("x", "p", "P") -- visual P replaces without yanking
 vim.keymap.set({ "n", "x" }, "<leader>y", '"+y')
 vim.keymap.set("n", "<leader>Y", '"+Y')
 
-vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<leader>p", "<nop>")
 
 -- Renames the word that is under the cursor
@@ -61,3 +60,8 @@ vim.keymap.set("n", "L", "<cmd>bnext<CR>", { desc = "Next buffer" })
 vim.keymap.set("n", "<leader>w", "<cmd>:w<CR>")
 vim.keymap.set("n", "<leader>qq", "<cmd>:q<CR>")
 vim.keymap.set("n", "<leader>qaa", "<cmd>:qa<CR>")
+
+vim.keymap.set("n", "<C-Q>", function()
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear all multicursors" })
