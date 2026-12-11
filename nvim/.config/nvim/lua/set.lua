@@ -58,6 +58,7 @@ vim.o.synmaxcol = 500
 
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_nvim_dir_plugin = true
 
 vim.o.modeline = false
 

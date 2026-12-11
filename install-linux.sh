@@ -54,11 +54,13 @@ if [[ "$(uname -r)" != *ARCH* ]]; then
 fi
 
 # nvim
-if [[ "$(uname -r)" != "*ARCH*" ]]; then
-    curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux${NVIM_ARCH}.tar.gz
-    sudo rm -rf /opt/nvim
-    sudo tar -C /opt -xzf nvim-linux${NVIM_ARCH}.tar.gz
-    rm nvim-linux${NVIM_ARCH}.tar.gz
+if [[ "$(uname -r)" != *ARCH* ]]; then
+    curl -fLO "https://github.com/neovim/neovim/releases/latest/download/nvim-linux-${NVIM_ARCH}.tar.gz" || exit 1
+    tar -tzf "nvim-linux-${NVIM_ARCH}.tar.gz" >/dev/null || exit 1
+    sudo rm -rf /opt/nvim || exit 1
+    sudo mkdir -p /opt/nvim || exit 1
+    sudo tar -C /opt/nvim --strip-components=1 -xzf "nvim-linux-${NVIM_ARCH}.tar.gz" || exit 1
+    rm "nvim-linux-${NVIM_ARCH}.tar.gz"
 fi
 
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash

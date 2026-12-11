@@ -30,6 +30,11 @@ vim.keymap.set("n", "<leader>Y", '"+Y')
 vim.keymap.set("n", "Q", "<nop>")
 vim.keymap.set("n", "<leader>p", "<nop>")
 
+vim.keymap.set("n", "<C-Q>", function()
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear all multicursors" })
+
 -- Renames the word that is under the cursor
 vim.keymap.set("n", "<leader>s", ":%s/\\<<C-r><C-w>\\>/<C-r><C-w>/gI<Left><Left><Left>")
 vim.keymap.set("n", "<leader>S", ":%s/\\<<C-r><C-w>\\>//gI<Left><Left><Left>")

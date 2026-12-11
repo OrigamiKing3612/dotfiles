@@ -40,11 +40,13 @@ brew install neovim ripgrep
 
 ### Linux
 ```bash
-curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux64.tar.gz
+curl -fLO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
 sudo rm -rf /opt/nvim
-sudo tar -C /opt -xzf nvim-linux64.tar.gz
+sudo mkdir -p /opt/nvim
+sudo tar -C /opt/nvim --strip-components=1 -xzf nvim-linux-x86_64.tar.gz
 sudo apt-get install ripgrep
 ```
+For ARM64, replace `x86_64` with `arm64` in the archive name. Add `/opt/nvim/bin` to your `PATH` if it is not already present.
 
 ### Install tree-sitter-cli
 ```bash
