@@ -63,9 +63,9 @@ if [[ "$(uname -r)" != *ARCH* ]]; then
     rm "nvim-linux-${NVIM_ARCH}.tar.gz"
 fi
 
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-source ~/.bashrc
-nvm install 25
+curl -fsSL https://vite.plus | bash
+vp env install 26
+vp env default 26
 npm install -g tree-sitter-cli
 
 # starship

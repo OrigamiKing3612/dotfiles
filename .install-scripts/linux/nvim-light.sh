@@ -26,16 +26,14 @@ sudo mkdir -p /opt/nvim
 sudo tar -xzf "nvim-linux-${NVIM_ARCH}.tar.gz" -C /opt/nvim --strip-components=1
 rm "nvim-linux-${NVIM_ARCH}.tar.gz"
 
-mkdir -p ~/.local/share/nvm
-VERSION=$(curl -s "https://api.github.com/repos/nvm-sh/nvm/releases/latest" | jq -r .tag_name | tr -d '\n')
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/${VERSION}/install.sh | bash
-source ~/.bashrc
-mkdir -p $NVM_DIR
-if type nvm &>/dev/null; then
-    nvm install 25
+curl -fsSL https://vite.plus | bash
+
+if type vp &>/dev/null; then
+    vp env install 26
+    vp env default 26
     npm install -g tree-sitter-cli
 else
-    echo "nvm installation failed, skipping node and tree-sitter-cli installation"
+    echo "vp installation failed, skipping node and tree-sitter-cli installation"
 fi
 
 cd "$HOME/dotfiles"
